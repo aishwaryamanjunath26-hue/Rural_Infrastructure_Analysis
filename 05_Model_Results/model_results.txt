@@ -1,0 +1,51 @@
+RURAL INFRASTRUCTURE ANALYSIS — MODEL RESULTS SUMMARY
+======================================================
+Dataset: Simdega District, Jharkhand (DCHB Village Amenities, Reference Year: 2009)
+Inhabited Villages Analyzed: 449
+Train / Test Split: 359 training (80%) / 90 testing (20%), stratified
+
+1. SUPERVISED CLASSIFICATION TASK
+---------------------------------
+Target Variable: Has_PH_Sub_Centre (1 = Primary Health Sub-Centre available in village, 0 = Not available)
+Positive Class Rate: 29.18% (131 of 449 inhabited villages)
+Predictors: Demographic, geographic distance, land-use ratios, and Sub-District (zero target leakage)
+
+Model Comparison (Test Set & 5-Fold Stratified CV on Train Set):
+                         Model  CV_Accuracy_Mean  CV_F1_Mean  CV_ROC_AUC_Mean  Test_Accuracy  Test_Precision  Test_Recall  Test_F1  Test_ROC_AUC
+Dummy Baseline (Most Frequent)            0.7075      0.0000           0.5000         0.7111          0.0000       0.0000   0.0000        0.5000
+           Logistic Regression            0.7494      0.4405           0.7274         0.8444          0.8333       0.5769   0.6818        0.8450
+   Decision Tree (max_depth=4)            0.7269      0.4867           0.6951         0.7556          0.5909       0.5000   0.5417        0.7266
+     Random Forest (200 trees)            0.7548      0.4818           0.7486         0.8444          0.8333       0.5769   0.6818        0.7945
+             Gradient Boosting            0.7271      0.4335           0.7270         0.7889          0.6667       0.5385   0.5957        0.7740
+
+Best Model by Test ROC-AUC: Logistic Regression (Test ROC-AUC = 0.8450, Test Accuracy = 0.8444, Test F1 = 0.6818)
+
+Confusion Matrices on Held-Out Test Set ([[TN, FP], [FN, TP]]):
+  - Dummy Baseline (Most Frequent): [[64, 0], [26, 0]]
+  - Logistic Regression: [[61, 3], [11, 15]]
+  - Decision Tree (max_depth=4): [[55, 9], [13, 13]]
+  - Random Forest (200 trees): [[61, 3], [11, 15]]
+  - Gradient Boosting: [[57, 7], [12, 14]]
+
+Top 10 Features (Random Forest Feature Importance):
+  - num__Total_Households: 0.1439
+  - num__Total_Population: 0.1396
+  - num__Geographical_Area_ha: 0.1135
+  - num__Female_to_Male_Ratio: 0.0617
+  - num__ST_Share_Pct: 0.0575
+  - num__Net_Sown_Share_Pct: 0.0556
+  - num__SC_Share_Pct: 0.0553
+  - num__Population_Density_per_ha: 0.0534
+  - num__Forest_Share_Pct: 0.0518
+  - num__Avg_Household_Size: 0.0481
+
+2. UNSUPERVISED CLUSTERING COMPLEMENT (K-MEANS, k = 3)
+------------------------------------------------------
+Silhouette Score (10 core infrastructure indicators): 0.1877
+                                        Village_Count  Avg_Population  Avg_Core_Amenities  Pct_Power_Domestic  Pct_PH_Sub_Centre  Pct_Mobile
+Infrastructure_Tier                                                                                                                         
+Tier 1: Low Infrastructure Access                  13          650.08                3.15                0.00              23.08       53.85
+Tier 2: Moderate Infrastructure Access            232          752.09                3.72               19.83              11.64       44.83
+Tier 3: Higher Infrastructure Access              204         1831.86                6.61               27.94              49.51       79.90
+
+Note: Results reflect historical 2009 Census reference conditions and should not be interpreted as present-day infrastructure status.
